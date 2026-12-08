@@ -72,8 +72,8 @@ export function Timeline() {
         <SectionHeading
           id="journey-title"
           kicker="journey"
-          title="From one shared account to a club that ships"
-          sub="Two years of labs, bills, broken IAM policies and things that eventually worked."
+          title="We started this month"
+          sub="The club is new. This is everything that has happened so far, and what is next."
           align="center"
         />
 

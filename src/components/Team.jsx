@@ -55,8 +55,8 @@ export function Team() {
         <SectionHeading
           id="team-title"
           kicker="the cult"
-          title="Who’s behind the deployments"
-          sub="Leads who run the tracks, mentor the labs and answer the 2am “why is my IAM policy denying me” message."
+          title="Who’s behind it"
+          sub="The people who started the club and are building Vaygo."
         />
 
         <Reveal stagger={0.08} delay={0.05} as="ul" className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

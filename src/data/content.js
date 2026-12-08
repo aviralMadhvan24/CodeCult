@@ -26,6 +26,7 @@ export const socials = {
 export const nav = [
   { label: 'About', href: '#about' },
   { label: 'Projects', href: '#projects' },
+  { label: 'Mentor', href: '#mentor' },
   { label: 'Team', href: '#team' },
   { label: 'Journey', href: '#journey' },
   { label: 'Join', href: '#join' },
@@ -33,11 +34,11 @@ export const nav = [
 
 /* ---------------------------------------------------------------- hero term */
 export const terminalLines = [
-  { cmd: 'aws s3 mb s3://codecult-static', out: 'make_bucket: codecult-static' },
-  { cmd: 'terraform apply -auto-approve', out: 'Apply complete! 14 added, 0 changed.' },
-  { cmd: 'aws lambda invoke --function-name shortener out.json', out: '{ "StatusCode": 200 }' },
-  { cmd: 'aws cloudfront create-invalidation --paths "/*"', out: 'Status: InProgress → Completed' },
-  { cmd: 'deploying codecult.dev', out: '✓ success — live in 4 regions' },
+  { cmd: 'git init vaygo', out: 'Initialized empty repository' },
+  { cmd: 'aws configure --profile codecult', out: 'profile codecult ready' },
+  { cmd: 'terraform plan', out: 'Plan: 9 to add, 0 to change, 0 to destroy.' },
+  { cmd: 'npx expo start', out: 'Metro waiting on exp://192.168.1.12:8081' },
+  { cmd: 'echo "project one: vaygo"', out: 'project one: vaygo' },
 ];
 
 /* ------------------------------------------------------------------- about */
@@ -60,24 +61,16 @@ export const features = [
     icon: 'Users',
     title: 'Peer Learning',
     body:
-      'Pair-built architectures, open design reviews and a Discord that answers at 2am. Seniors mentor, juniors break things.',
+      'Pair-built architectures, open design reviews and a Discord that answers at 2am. Nobody here has done this before, which is the point.',
     tag: 'peers/',
   },
   {
     icon: 'BadgeCheck',
     title: 'Certifications',
     body:
-      'Structured study pods for Cloud Practitioner, Solutions Architect and Developer Associate — with mock exams.',
+      'Study pods for Cloud Practitioner and Solutions Architect, run alongside whatever we are building that month.',
     tag: 'cert/',
   },
-];
-
-/* ------------------------------------------------------------------- stats */
-export const stats = [
-  { value: 24, suffix: '+', label: 'Projects Deployed' },
-  { value: 31, suffix: '', label: 'AWS Services Used' },
-  { value: 68, suffix: '', label: 'Members' },
-  { value: 19, suffix: '', label: 'Certifications Earned' },
 ];
 
 /* ---------------------------------------------------------------- marquee */
@@ -89,160 +82,55 @@ export const services = [
 ];
 
 /* --------------------------------------------------------------- projects */
-export const filters = ['All', 'Serverless', 'Data', 'DevOps', 'Web Hosting'];
+/* One project, because we started in December 2026 and this is it.
+   Add a filter value here once there is more than one category to filter. */
+export const filters = ['All'];
 
 export const projects = [
   {
-    id: 'url-shortener',
-    name: 'Serverless URL Shortener',
-    category: 'Serverless',
+    id: 'vaygo',
+    name: 'Vaygo',
+    category: 'In build',
     blurb:
-      'Links in, short codes out. Fully serverless, pay-per-request, with click analytics and custom slugs.',
-    stack: ['API Gateway', 'Lambda', 'DynamoDB', 'CloudFront'],
-    arch: ['API Gateway', 'Lambda', 'DynamoDB'],
-    github: 'https://github.com/codecult/url-shortener',
-    demo: 'https://short.codecult.dev',
-    problem:
-      'We kept pasting monstrous S3 console URLs into Discord. We wanted our own shortener that cost effectively nothing when idle and survived a front-page spike.',
-    architecture:
-      'CloudFront fronts an HTTP API on API Gateway. A single Lambda handles both POST /links and GET /{code}, writing to a DynamoDB table with an on-demand capacity mode and a TTL attribute for expiring links. Click events are pushed to a second table via DynamoDB Streams and aggregated nightly.',
-    learned: [
-      'On-demand DynamoDB is dramatically cheaper than provisioned for bursty student traffic.',
-      'Base62 encoding of an atomic counter beats random codes for collision handling.',
-      'Lambda cold starts dropped from 900ms to 180ms after we trimmed the SDK v2 bundle and moved to v3 modular clients.',
-    ],
-    metrics: [
-      { k: 'p95 latency', v: '41 ms' },
-      { k: 'Monthly cost', v: '$0.37' },
-      { k: 'Links served', v: '112k' },
-    ],
-  },
-  {
-    id: 'portfolio-hosting',
-    name: 'Static Portfolio Hosting',
-    category: 'Web Hosting',
-    blurb:
-      'A one-command pipeline that gives any member a globally cached, HTTPS portfolio on their own subdomain.',
-    stack: ['S3', 'CloudFront', 'Route 53', 'ACM'],
-    arch: ['S3', 'CloudFront', 'Route 53'],
-    github: 'https://github.com/codecult/portfolio-hosting',
-    demo: 'https://codecult.dev',
-    problem:
-      'Fifteen members wanted portfolio sites and none wanted to pay for hosting or re-learn DNS every semester.',
-    architecture:
-      'A private S3 bucket per member, served through a shared CloudFront distribution using Origin Access Control. ACM issues one wildcard certificate for *.codecult.dev; Route 53 alias records map each subdomain. A GitHub Action syncs the build output and issues a targeted invalidation.',
-    learned: [
-      'Origin Access Control replaced legacy OAI and removed the need for public bucket policies entirely.',
-      'CloudFront Functions are enough for pretty-URL rewrites — no Lambda@Edge required.',
-      'Invalidate specific paths, not /*, or you burn the free tier in a week.',
-    ],
-    metrics: [
-      { k: 'Cache hit rate', v: '96%' },
-      { k: 'TTFB (India)', v: '28 ms' },
-      { k: 'Sites hosted', v: '15' },
-    ],
-  },
-  {
-    id: 'data-pipeline',
-    name: 'Campus Events Data Pipeline',
-    category: 'Data',
-    blurb:
-      'Raw CSV dumps land in S3 and come out the other end as a queryable, partitioned lake with dashboards.',
-    stack: ['S3', 'Glue', 'Athena', 'EventBridge', 'QuickSight'],
-    arch: ['S3', 'Glue Crawler', 'Athena'],
-    github: 'https://github.com/codecult/events-pipeline',
+      'A ride-hailing app in the spirit of Uber and Ola — rider app, driver app and the matching service in between. Our first project.',
+    stack: ['React Native', 'Node.js', 'API Gateway', 'Lambda', 'DynamoDB', 'Location Service', 'Cognito'],
+    arch: ['Rider app', 'API Gateway', 'Matching Lambda', 'DynamoDB'],
+    github: '',
     demo: '',
+    learnedLabel: 'what we are figuring out',
     problem:
-      'Three years of campus event attendance lived in forty inconsistent spreadsheets. Nobody could answer “which events actually bring people in?”',
+      'We wanted a first project big enough to teach us the whole stack instead of one service. A cab app forces the hard parts into the open: live location, matching a rider to the nearest driver, trip state that cannot be lost halfway, fares, and two apps that have to agree with each other in real time.',
     architecture:
-      'Uploads hit a raw S3 prefix and trigger an EventBridge rule. A Glue job normalises schemas and writes Parquet into a date-partitioned curated prefix. A Glue Crawler maintains the Data Catalog; Athena serves ad-hoc SQL and feeds a QuickSight dashboard.',
+      'The plan: an Expo/React Native app for riders and one for drivers, both authenticating through Cognito. Driver location pings land on an HTTP API in API Gateway and are written to DynamoDB with a geohash key so a matching Lambda can query nearby drivers cheaply. Trip state lives in a single DynamoDB table and moves through requested → matched → ongoing → completed, with ride offers pushed to drivers over WebSockets. Amazon Location Service handles geocoding and routing; SNS sends the OTP and trip receipts.',
     learned: [
-      'Converting CSV to partitioned Parquet cut Athena scan cost by roughly 92%.',
-      'Glue crawler schedules matter — crawling on every upload is a great way to waste money.',
-      'Always set a workgroup data-scanned limit before handing SQL to students.',
+      'How to index live driver positions so "find the nearest driver" is a key lookup and not a full table scan.',
+      'Where trip state should actually live, and what happens to a ride when a phone loses signal mid-trip.',
+      'How to keep the whole thing inside a student budget — what costs money per request and what does not.',
     ],
     metrics: [
-      { k: 'Scan cost cut', v: '92%' },
-      { k: 'Rows curated', v: '2.4M' },
-      { k: 'Query p50', v: '1.3 s' },
-    ],
-  },
-  {
-    id: 'ci-cd-platform',
-    name: 'Containerised CI/CD Platform',
-    category: 'DevOps',
-    blurb:
-      'Push to main, get a blue/green ECS Fargate rollout with automated health gates and one-click rollback.',
-    stack: ['ECS', 'ECR', 'CodePipeline', 'CloudWatch', 'IAM'],
-    arch: ['ECR', 'CodePipeline', 'ECS Fargate'],
-    github: 'https://github.com/codecult/deploy-platform',
-    demo: '',
-    problem:
-      'Our club API was deployed by whoever had the SSH key. Deploys were scary, undocumented and happened at 1am.',
-    architecture:
-      'CodePipeline builds an image, pushes to ECR with an immutable tag, then triggers a CodeDeploy blue/green deployment on an ECS Fargate service behind an ALB. CloudWatch alarms on 5xx rate and p99 latency auto-rollback the deployment.',
-    learned: [
-      'Immutable image tags end “works on my task definition” forever.',
-      'Blue/green on Fargate is almost free to run and removes deploy anxiety completely.',
-      'Least-privilege task roles are easier to write first than to retrofit.',
-    ],
-    metrics: [
-      { k: 'Deploy time', v: '4 m 10 s' },
-      { k: 'Failed rollbacks', v: '0' },
-      { k: 'Deploys / month', v: '60+' },
-    ],
-  },
-  {
-    id: 'notes-rag',
-    name: 'Lecture Notes Q&A Bot',
-    category: 'Serverless',
-    blurb:
-      'Ask a question, get an answer cited from the actual lecture PDFs. Retrieval-augmented, fully managed.',
-    stack: ['Bedrock', 'Lambda', 'S3', 'DynamoDB', 'Cognito'],
-    arch: ['Cognito', 'Lambda', 'Bedrock'],
-    github: 'https://github.com/codecult/notes-rag',
-    demo: '',
-    problem:
-      'Exam week means 400 pages of scanned notes and no index. We wanted search that answers rather than search that lists.',
-    architecture:
-      'PDFs uploaded to S3 are chunked and embedded by a Lambda, with vectors stored alongside metadata in DynamoDB. Queries authenticate through Cognito, retrieve top-k chunks, and are answered by a Bedrock model with inline source citations.',
-    learned: [
-      'Chunk boundaries matter more than model choice — slide-aware splitting beat fixed 1000-char windows.',
-      'Cognito hosted UI saved us an entire sprint of auth work.',
-      'Caching embeddings by content hash cut re-indexing cost to near zero.',
-    ],
-    metrics: [
-      { k: 'Docs indexed', v: '430' },
-      { k: 'Answer p95', v: '2.1 s' },
-      { k: 'Citation rate', v: '100%' },
-    ],
-  },
-  {
-    id: 'cost-watchdog',
-    name: 'AWS Cost Watchdog',
-    category: 'DevOps',
-    blurb:
-      'A bot that notices the forgotten NAT Gateway before the bill does, and pings Discord with the receipt.',
-    stack: ['EventBridge', 'Lambda', 'SNS', 'CloudWatch', 'Cost Explorer'],
-    arch: ['EventBridge', 'Lambda', 'SNS'],
-    github: 'https://github.com/codecult/cost-watchdog',
-    demo: '',
-    problem:
-      'A member left a NAT Gateway running over winter break. The bill taught us a lesson we only wanted to learn once.',
-    architecture:
-      'A scheduled EventBridge rule invokes a Lambda that queries Cost Explorer for day-over-day anomalies per service and tag. Findings above a threshold publish to SNS, which fans out to email and a Discord webhook. Idle-resource heuristics flag unattached EIPs, empty load balancers and zero-traffic NAT Gateways.',
-    learned: [
-      'Tagging discipline is what makes cost attribution possible at all.',
-      'Budgets alert after the fact; anomaly detection on a daily cadence catches it in time.',
-      'A loud Discord ping changes behaviour faster than any documentation.',
-    ],
-    metrics: [
-      { k: 'Spend saved', v: '$1,240' },
-      { k: 'Alerts fired', v: '37' },
-      { k: 'Check cadence', v: '6 h' },
+      { k: 'Status', v: 'In build' },
+      { k: 'Started', v: 'Dec 2026' },
+      { k: 'Team', v: '6' },
     ],
   },
 ];
+
+/* ----------------------------------------------------------------- mentor */
+/* Faculty mentor. Details transcribed from his bold.pro profile.
+   `photo` is optional -- without one an initials monogram is rendered. */
+export const mentor = {
+  name: 'Dr. Ankur Bhardwaj',
+  role: 'Associate Professor · Faculty Mentor',
+  title: 'Educator · Career Navigator',
+  location: 'Ghaziabad, Uttar Pradesh',
+  bio: 'Our faculty mentor and the reason half of this club knows what a deployment pipeline actually is. He teaches the DevOps and cloud track, reviews our architectures before they reach production, and keeps pushing the collective to build in public.',
+  expertise: ['DevOps', 'AWS', 'CI/CD', 'Docker', 'Kubernetes'],
+  links: {
+    linkedin: 'https://www.linkedin.com/in/dr-ankur-bhardwaj-61ba5154',
+    github: 'https://github.com/ankurbhardwajkiet',
+    blog: 'https://ankurbhardwaj.hashnode.dev',
+  },
+};
 
 /* ------------------------------------------------------------------- team */
 /* TODO: swap in your real members. `photo` is optional — leave it out and a
@@ -257,7 +145,7 @@ export const team = [
     linkedin: 'https://linkedin.com/in/',
   },
   {
-    name: 'Riya Sharma',
+    name: 'Avani Khare',
     role: 'DevOps Lead',
     certs: ['DOP-C02'],
     focus: 'CI/CD & containers',
@@ -301,51 +189,21 @@ export const team = [
 /* ---------------------------------------------------------------- journey */
 export const milestones = [
   {
-    date: 'Aug 2024',
-    title: 'CodeCult is founded',
-    body: 'Six students, one shared AWS account and a free-tier budget we were determined not to blow.',
+    date: 'Dec 2026',
+    title: 'CodeCult starts',
+    body: 'A handful of students, one shared AWS account and a free-tier budget we are determined not to blow.',
     tag: 'origin',
   },
   {
-    date: 'Oct 2024',
-    title: 'First real deployment',
-    body: 'A static site on S3 behind CloudFront. It took a weekend, three IAM mistakes and one certificate we forgot to validate.',
-    tag: 'ship',
-  },
-  {
-    date: 'Jan 2025',
-    title: 'First 10 certifications',
-    body: 'Our Cloud Practitioner study pod cleared ten exams in one month. Mock-test spreadsheets became club canon.',
-    tag: 'cert',
-  },
-  {
-    date: 'Mar 2025',
-    title: 'Winners — CampusCloud Hackathon',
-    body: 'Built the serverless URL shortener in 36 hours and won the cloud-native track against twenty teams.',
-    tag: 'win',
-  },
-  {
-    date: 'Jul 2025',
-    title: 'Everything moves to Terraform',
-    body: 'Console clicking retired. Every project now ships as reviewable infrastructure code with remote state.',
-    tag: 'iac',
-  },
-  {
-    date: 'Nov 2025',
-    title: '50 members, 20 projects',
-    body: 'Weekly labs outgrew the lab. We split into serverless, data and DevOps tracks with their own leads.',
-    tag: 'scale',
-  },
-  {
-    date: 'Mar 2026',
-    title: 'First open-source release',
-    body: 'Cost Watchdog went public and picked up contributors from three other campuses.',
-    tag: 'oss',
+    date: 'Dec 2026',
+    title: 'Project one picked: Vaygo',
+    body: 'We wanted something that would not fit in a weekend. A ride-hailing app it is — rider app, driver app, matching in between.',
+    tag: 'pick',
   },
   {
     date: 'Now',
     title: 'Building in public',
-    body: 'Every project, postmortem and bill is documented on GitHub. Come break something with us.',
+    body: 'Architecture diagrams, bills and the things we get wrong all go up as we go. Come break something with us.',
     tag: 'next',
   },
 ];

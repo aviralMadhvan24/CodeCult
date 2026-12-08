@@ -116,12 +116,13 @@ export function Projects() {
           <SectionHeading
             id="projects-title"
             kicker="the work"
-            title="Things we built and actually deployed"
-            sub="Every one of these has infrastructure as code, a cost note and a postmortem. Click any card for the architecture and what went wrong first."
+            title="What we are building first"
+            sub="One project at a time, with the architecture, the cost note and the mistakes written down as we go. Click the card for the full plan."
           />
         </div>
 
-        {/* filters */}
+        {/* filters — only worth showing once there is more than one category */}
+        {filters.length > 1 && (
         <Reveal className="mt-10">
           <div
             role="tablist"
@@ -161,6 +162,7 @@ export function Projects() {
             })}
           </div>
         </Reveal>
+        )}
 
         <motion.ul
           layout={ok}

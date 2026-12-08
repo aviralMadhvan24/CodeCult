@@ -141,7 +141,7 @@ export function ProjectModal({ project, onClose }) {
               </section>
 
               <section>
-                <h4 className="mono-label text-amber">what we learned</h4>
+                <h4 className="mono-label text-amber">{project.learnedLabel ?? 'what we learned'}</h4>
                 <ul className="mt-3 space-y-2.5">
                   {project.learned.map((l) => (
                     <li key={l} className="flex gap-3 text-[0.9375rem] leading-relaxed text-mist">
