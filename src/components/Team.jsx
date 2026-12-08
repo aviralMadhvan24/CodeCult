@@ -74,27 +74,15 @@ export function Team() {
                     <h3 className="font-display text-base font-semibold tracking-tight text-chalk">
                       {m.name}
                     </h3>
-                    <p className="mt-0.5 text-sm text-amber/90">{m.role}</p>
+                    {m.role && <p className="mt-0.5 text-sm text-amber/90">{m.role}</p>}
                     <p className="mono-label mt-2 text-mist/60">{m.focus}</p>
                   </div>
                 </div>
 
-                <ul className="mt-5 flex flex-wrap gap-1.5">
-                  {m.certs.map((c) => (
-                    <li
-                      key={c}
-                      className="flex items-center gap-1.5 rounded-md border border-cyan/25 bg-cyan/[0.07] px-2 py-1 font-mono text-[0.68rem] text-cyan"
-                    >
-                      <svg viewBox="0 0 24 24" className="h-3 w-3" fill="currentColor" aria-hidden="true">
-                        <path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
-                      </svg>
-                      {c}
-                    </li>
-                  ))}
-                </ul>
-
                 {/* socials: slide up on hover / focus */}
+                {(m.github || m.linkedin) && (
                 <div className="mt-5 flex translate-y-2 items-center gap-2 opacity-0 transition-all duration-400 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 motion-reduce:translate-y-0 motion-reduce:opacity-100">
+                  {m.github && (
                   <a
                     href={m.github}
                     target="_blank"
@@ -104,6 +92,8 @@ export function Team() {
                   >
                     <Github className="h-4 w-4" aria-hidden="true" />
                   </a>
+                  )}
+                  {m.linkedin && (
                   <a
                     href={m.linkedin}
                     target="_blank"
@@ -113,7 +103,9 @@ export function Team() {
                   >
                     <Linkedin className="h-4 w-4" aria-hidden="true" />
                   </a>
+                  )}
                 </div>
+                )}
               </article>
             </Reveal.Item>
           ))}

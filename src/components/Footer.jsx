@@ -4,12 +4,13 @@ import { nav, site, socials } from '../data/content';
 
 const YEAR = new Date().getFullYear();
 
+/* Only renders the channels that exist in `socials`. */
 const ICONS = [
-  { icon: Github, href: socials.github, label: 'GitHub' },
-  { icon: Linkedin, href: socials.linkedin, label: 'LinkedIn' },
-  { icon: MessageCircle, href: socials.discord, label: 'Discord' },
-  { icon: Mail, href: socials.email, label: 'Email' },
-];
+  { key: 'github', icon: Github, label: 'GitHub' },
+  { key: 'linkedin', icon: Linkedin, label: 'LinkedIn' },
+  { key: 'discord', icon: MessageCircle, label: 'Discord' },
+  { key: 'email', icon: Mail, label: 'Email' },
+].filter((s) => socials[s.key]);
 
 export function Footer() {
   return (
@@ -60,7 +61,9 @@ export function Footer() {
           <div>
             <h2 className="mono-label text-mist/50">Elsewhere</h2>
             <ul className="mt-4 flex flex-wrap gap-2">
-              {ICONS.map(({ icon: Icon, href, label }) => (
+              {ICONS.map(({ key, icon: Icon, label }) => {
+                const href = socials[key];
+                return (
                 <li key={label}>
                   <a
                     href={href}
@@ -72,7 +75,8 @@ export function Footer() {
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </a>
                 </li>
-              ))}
+                );
+              })}
             </ul>
           </div>
         </div>

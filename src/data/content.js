@@ -1,26 +1,26 @@
 /* ============================================================================
  *  CodeCult — SINGLE SOURCE OF CONTENT
  *  Everything on the site is edited from this one file.
- *  Search for  TODO  to find the placeholders you should personalise.
  * ========================================================================= */
 
 export const site = {
   name: 'CodeCult',
-  // TODO: replace with your actual college / university
-  college: 'NIT Jalandhar',
+  college: 'KIET, Ghaziabad',
+  collegeFull: 'KIET Deemed to be University, Ghaziabad',
   tagline: 'We don’t just learn the cloud. We build on it.',
   description:
-    'CodeCult is a student collective shipping real-world AWS projects — hands-on, in public, one deployment at a time.',
-  url: 'https://codecult.dev',
-  email: 'hello@codecult.dev',
+    'CodeCult is a student collective at KIET, Ghaziabad learning AWS by building real things in public. First project: Vaygo, a ride-hailing app.',
+  url: 'https://aviralmadhvan24.github.io/CodeCult',
+  repo: 'https://github.com/aviralMadhvan24/CodeCult',
   ogImage: '/og.svg',
 };
 
+/* Only the channels that actually exist. Add a `discord` or `email` key here
+   once there is a real one, and the link shows up in the Join section and the
+   footer on its own — nothing is rendered for a key that is absent. */
 export const socials = {
-  github: 'https://github.com/codecult',
-  linkedin: 'https://linkedin.com/company/codecult',
-  discord: 'https://discord.gg/codecult',
-  email: `mailto:${site.email}`,
+  github: site.repo,
+  linkedin: 'https://www.linkedin.com/company/codecult-community/',
 };
 
 export const nav = [
@@ -61,7 +61,7 @@ export const features = [
     icon: 'Users',
     title: 'Peer Learning',
     body:
-      'Pair-built architectures, open design reviews and a Discord that answers at 2am. Nobody here has done this before, which is the point.',
+      'Pair-built architectures, open design reviews and people who answer at 2am. Most of us have not done this before, which is the point.',
     tag: 'peers/',
   },
   {
@@ -83,7 +83,7 @@ export const services = [
 
 /* --------------------------------------------------------------- projects */
 /* One project, because we started in December 2026 and this is it.
-   Add a filter value here once there is more than one category to filter. */
+   Add entries to `filters` once there is more than one category to filter. */
 export const filters = ['All'];
 
 export const projects = [
@@ -101,16 +101,16 @@ export const projects = [
     problem:
       'We wanted a first project big enough to teach us the whole stack instead of one service. A cab app forces the hard parts into the open: live location, matching a rider to the nearest driver, trip state that cannot be lost halfway, fares, and two apps that have to agree with each other in real time.',
     architecture:
-      'The plan: an Expo/React Native app for riders and one for drivers, both authenticating through Cognito. Driver location pings land on an HTTP API in API Gateway and are written to DynamoDB with a geohash key so a matching Lambda can query nearby drivers cheaply. Trip state lives in a single DynamoDB table and moves through requested → matched → ongoing → completed, with ride offers pushed to drivers over WebSockets. Amazon Location Service handles geocoding and routing; SNS sends the OTP and trip receipts.',
+      'The plan: an Expo/React Native app for riders and one for drivers, both authenticating through Cognito. Driver location pings land on an HTTP API in API Gateway and are written to DynamoDB with a geohash key, so a matching Lambda can query nearby drivers cheaply. Trip state lives in a single DynamoDB table and moves through requested → matched → ongoing → completed, with ride offers pushed to drivers over WebSockets. Amazon Location Service handles geocoding and routing; SNS sends the OTP and the trip receipt.',
     learned: [
-      'How to index live driver positions so "find the nearest driver" is a key lookup and not a full table scan.',
+      'How to index live driver positions so “find the nearest driver” is a key lookup and not a full table scan.',
       'Where trip state should actually live, and what happens to a ride when a phone loses signal mid-trip.',
       'How to keep the whole thing inside a student budget — what costs money per request and what does not.',
     ],
     metrics: [
       { k: 'Status', v: 'In build' },
       { k: 'Started', v: 'Dec 2026' },
-      { k: 'Team', v: '6' },
+      { k: 'Team', v: '13' },
     ],
   },
 ];
@@ -133,56 +133,86 @@ export const mentor = {
 };
 
 /* ------------------------------------------------------------------- team */
-/* TODO: swap in your real members. `photo` is optional — leave it out and a
-   gradient initials avatar is generated automatically. */
+/* `role`, `photo`, `github` and `linkedin` are all optional — anything left
+   out simply is not rendered, instead of pointing somewhere that does not
+   exist. No `photo` means a generated initials avatar. */
 export const team = [
   {
     name: 'Aviral Madhvan',
-    role: 'Founder · Cloud Architect',
-    certs: ['SAA-C03', 'CLF-C02'],
     focus: 'Serverless & IaC',
-    github: 'https://github.com/',
-    linkedin: 'https://linkedin.com/in/',
+    github: 'https://github.com/aviralMadhvan24',
+    linkedin: 'https://www.linkedin.com/in/aviral-madhvan-801481218/',
   },
   {
-    name: 'Avani Khare',
-    role: 'DevOps Lead',
-    certs: ['DOP-C02'],
+    name: 'Arnav Gautam',
     focus: 'CI/CD & containers',
-    github: 'https://github.com/',
-    linkedin: 'https://linkedin.com/in/',
+    github: 'https://github.com/arnavgautam0209',
+    linkedin: 'https://www.linkedin.com/in/arnavgautam0209/',
   },
   {
-    name: 'Kabir Nair',
-    role: 'Data Engineering Lead',
-    certs: ['DEA-C01'],
+    name: 'Ashish Sah',
     focus: 'Lakehouse & Athena',
-    github: 'https://github.com/',
-    linkedin: 'https://linkedin.com/in/',
+    github: 'https://github.com/Ashish-Sah-2428',
+    linkedin: 'https://www.linkedin.com/in/ashishsah01',
   },
   {
-    name: 'Ananya Verma',
-    role: 'Security & IAM',
-    certs: ['SCS-C02', 'CLF-C02'],
+    name: 'Nishant Tripathi',
     focus: 'Least privilege, always',
-    github: 'https://github.com/',
-    linkedin: 'https://linkedin.com/in/',
+    github: 'https://github.com/Tripathi-Nishant',
+    linkedin: 'https://www.linkedin.com/in/nishant-tripathi-206560250/',
   },
   {
-    name: 'Dev Patel',
-    role: 'Frontend & Hosting',
-    certs: ['CLF-C02'],
+    name: 'Atharv Gupta',
     focus: 'S3 + CloudFront edge',
-    github: 'https://github.com/',
-    linkedin: 'https://linkedin.com/in/',
+    github: 'https://github.com/Atharvgupta99',
+    linkedin: 'https://www.linkedin.com/in/atharvgupta0408/',
   },
   {
-    name: 'Meera Iyer',
-    role: 'Community & Labs',
-    certs: ['CLF-C02'],
+    name: 'Vatsala Sahu',
     focus: 'Workshops & onboarding',
-    github: 'https://github.com/',
-    linkedin: 'https://linkedin.com/in/',
+    github: 'https://github.com/vatsala77',
+    linkedin: 'https://www.linkedin.com/in/vatsala-sahu-918366362/',
+  },
+  {
+    name: 'Rajeev Singh',
+    focus: 'Terraform & AWS',
+    github: 'https://github.com/RAJEEV-SINGH-rg',
+    linkedin: 'https://www.linkedin.com/in/rajeev-singh-5026aa32b/',
+  },
+  {
+    name: 'Avani Sharma',
+    focus: 'Terraform & AWS',
+    github: 'https://github.com/Avanisharma2005',
+    linkedin: 'https://www.linkedin.com/in/avanisharma25/',
+  },
+  {
+    name: 'Avni Khare',
+    focus: 'Terraform & AWS',
+    github: 'https://github.com/avnikhare',
+    linkedin: 'https://www.linkedin.com/in/avni-khare-314a17328/',
+  },
+  {
+    name: 'Anushka Sharma',
+    focus: 'Lambda & API Gateway',
+    github: 'https://github.com/anushka-sharma2',
+    linkedin: 'https://www.linkedin.com/in/anushka-sharma-b90bba327/',
+  },
+  {
+    name: 'Shreya Gupta',
+    focus: 'Containers & automation',
+    github: 'https://github.com/Shreya-Gupta0485',
+    linkedin: 'https://www.linkedin.com/in/shreya-gupta-501b76368/',
+  },
+  {
+    name: 'Arsal Masood',
+    focus: 'VPC & edge routing',
+    github: 'https://github.com/Aruu4u',
+    linkedin: 'https://www.linkedin.com/in/arsal-masood-02b620327',
+  },
+  {
+    name: 'Krishna Gupta',
+    focus: 'Linux & cloud tooling',
+    github: 'https://github.com/Krishna-gupta11',
   },
 ];
 
@@ -191,7 +221,7 @@ export const milestones = [
   {
     date: 'Dec 2026',
     title: 'CodeCult starts',
-    body: 'A handful of students, one shared AWS account and a free-tier budget we are determined not to blow.',
+    body: 'A group of students, one shared AWS account and a free-tier budget we are determined not to blow.',
     tag: 'origin',
   },
   {

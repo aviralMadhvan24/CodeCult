@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useScroll } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
-import { nav, site } from '../data/content';
+import { nav, socials } from '../data/content';
 import { useMotionOK } from '../hooks/useMotionOK';
 
 export function Navbar() {
@@ -162,11 +162,13 @@ export function Navbar() {
               ))}
             </ul>
             <a
-              href={`mailto:${site.email}`}
+              href={socials.github}
+              target="_blank"
+              rel="noreferrer noopener"
               onClick={() => setOpen(false)}
               className="mt-2 block rounded-xl bg-amber px-4 py-3.5 text-center font-display font-semibold text-ink"
             >
-              {site.email}
+              See the code on GitHub
             </a>
           </motion.div>
         )}
